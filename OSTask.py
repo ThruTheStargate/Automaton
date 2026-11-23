@@ -15,7 +15,6 @@ import time
 from tkinter import filedialog
 import webbrowser
 
-print("Reached HERE")
 
 class OSTask:
     def __init__(self):
@@ -66,7 +65,7 @@ class OSTask:
 
         return filename
 
-    def launchLibreOffice(filename, updateStatus, safeSleep):
+    def launchLibreOffice(self, filename, updateStatus, safeSleep):
         """Launches the selected LibreOffice document the first time
            Also saves the path reference."""
 
@@ -134,3 +133,5 @@ class OSTask:
             raise Exception("The right tab is unavailable.")      #...tell the user we can't reach the tab
         if not self.browser.activate(wait=True):                  #Otherwise; tell the program to activate the tab, and wait for it to do so. If that fails...
             raise Exception("Could not activate Ellipsus.")       #...tell the user we couldn't wake it up!
+
+

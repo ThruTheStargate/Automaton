@@ -5,11 +5,11 @@
 """
 EXPORT:
     1. Opens the selected LibreOffice document.
-    2. Starts at the specified Writer page.
-    3. Copies one physical Writer page.
-    4. Pastes it into Ellipsus.
-    5. Inserts an Ellipsus divider immediately after it.
-    6. Repeats until the end of the Writer document.
+    2. Starts on specified page.
+    3. Copies one page.
+    4. Pastes into Ellipsus.
+    5. Inserts Ellipsus divider immediately after it.
+    6. Repeats until the end of document.
 
 REMOVE:
     Removes previously exported Ellipsus "pages" one at a time.
