@@ -100,14 +100,16 @@ class OSTask:
         webbrowser.open(url)                              #...then open Ellipsus doc from the URL
         timeout = time.monotonic() + 30                   #Now set a time limit; this is how long we are willing to wait for the window to load
 
+        initialTitle = pwc.getActiveWindow().title        #And - capture the original title
+
         while time.monotonic() < timeout:                 #While we are still under the time limit...
             windowTitle = pwc.getActiveWindow()           #get the Active window and store it in a variable. This will be your browser window, we just opened it
-
-            if "ellipsus" in windowTitle.title.lower():   #if the link has finished loading, and we have the word Ellipsus in the title...
-                self.browser = windowTitle.title          #...set our browser title reference to the window title...
+            print(windowTitle.title)
+            if windowTitle.title != initialTitle and "ellipsus" in windowTitle.title.lower():   #if the link has finished loading, and we have the word Ellipsus in the title...
+                self.browser = windowTitle                #...set our browser title reference to the window title...
                 break                                     #...and exit function
             safeSleep(.25)                                #Otherwise, wait a quarter second and keep iterating
-        raise TimeoutError("Window not found.")           #If we get to the time limit, without the window fully loading, 
+        raise TimeoutError("Browser window not found.")   #If we get to the time limit, without the window fully loading, 
 
 
     def openLibreOffice(self):
