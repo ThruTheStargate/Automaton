@@ -1,6 +1,6 @@
 #OSTask - Created by Kaia Aydelotte, 09.03.26
 #Class designed to handle differences in operating systems
-#Last updated 11.17.26
+#Last updated 11.22.26
 
 import os           #General operating-system functions
 from pathlib import Path
@@ -90,7 +90,7 @@ class OSTask:
         raise TimeoutError("File window not found.")      #if we got to here... its because LibreOffice didn't respond in the thirty seconds. 
 
 
-    def launchEllipsus(self, url, docTitle, updateStatus, safeSleep):
+    def launchEllipsus(self, url, updateStatus, safeSleep):
         """
         Initializes the specified Ellipsus document in the default browser
         the first time.
@@ -98,23 +98,16 @@ class OSTask:
         """
         updateStatus("Initializing Ellipsus document...") #display message that program is opening Ellipsus doc the first time...
         webbrowser.open(url)                              #...then open Ellipsus doc from the URL
+        timeout = time.monotonic() + 30                   #Now set a time limit; this is how long we are willing to wait for the window to load
 
-        docTitle = docTitle.lower()                       #This code mimics launchLibreOffice() pretty much exactly, so.... look at that
-        timeout = time.monotonic() + 30
+        while time.monotonic() < timeout:                 #While we are still under the time limit...
+            windowTitle = pwc.getActiveWindow             #get the Active window and store it in a variable. This will be your browser window, we just opened it
 
-        while time.monotonic() < timeout:
-            matches = [
-                window for window in pwc.getAllWindows()
-                if docTitle in window.title.lower()
-            ]
-            if len(matches) == 1:
-                self.browser = matches[0]
-                return
-            if len(matches) > 1:
-                raise Exception("Multiple tabs found.")
-            
-            safeSleep(.25)
-        raise TimeoutError("Window not found.")
+            if "ellipsus" in windowTitle.title.lower():   #if the link has finished loading, and we have the word Ellipsus in the title...
+                self.browser = windowTitle.title          #...set our browser title reference to the window title...
+                break                                     #...and exit function
+            safeSleep(.25)                                #Otherwise, wait a quarter second and keep iterating
+        raise TimeoutError("Window not found.")           #If we get to the time limit, without the window fully loading, 
 
 
     def openLibreOffice(self):

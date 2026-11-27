@@ -1,6 +1,6 @@
 #Ellipsus Automaton - Created by Kaia Aydelotte, 09.02.26, using ChatGPT and modified personally
 #Python file designed to automate copy/paste odt file transfer into Ellipsus
-#Last updated 11.10.26
+#Last updated 11.22.26
 
 """
 EXPORT:
